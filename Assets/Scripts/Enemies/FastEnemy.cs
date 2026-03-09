@@ -18,6 +18,12 @@ public class FastEnemy : EnemyBase
     private float lastDashTime = -999f;
     private bool isDashing = false;
 
+    // Configuración desde LevelBuilder
+    public void Setup(LayerMask pLayer, LayerMask gLayer)
+    {
+        base.Setup(pLayer, gLayer);
+    }
+
     protected override void Awake()
     {
         base.Awake();

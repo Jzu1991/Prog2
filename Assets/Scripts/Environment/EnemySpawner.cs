@@ -52,6 +52,16 @@ public class EnemySpawner : MonoBehaviour
     public System.Action<int, int> OnWaveStarted;   // oleada actual, total
     public System.Action OnAllWavesCompleted;
 
+    // ── Configuración por código (LevelBuilder) ───────────────────────────────
+    public void Setup(GameObject basic, GameObject fast, GameObject heavy,
+                      Transform[] points)
+    {
+        basicEnemyPrefab = basic;
+        fastEnemyPrefab  = fast;
+        heavyEnemyPrefab = heavy;
+        spawnPoints      = points;
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
     private void Start()
     {
@@ -182,6 +192,7 @@ public class EnemySpawner : MonoBehaviour
         Vector3 spawnPos = spawnPoint.position + randomOffset;
 
         GameObject enemy = Instantiate(prefab, spawnPos, Quaternion.identity);
+        enemy.SetActive(true); // activar (prefab está desactivado para evitar Start prematuro)
         activeEnemies.Add(enemy); // agregar a la Lista de activos
 
         // Efecto visual de aparición (opcional)

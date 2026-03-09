@@ -56,6 +56,29 @@ public class UIManager : MonoBehaviour
     private int displayedScore = 0;
     private Coroutine scoreAnimCoroutine;
 
+    // ── Configuración programática (llamado por UIBuilder) ────────────────────
+    /// <summary>
+    /// Asigna todas las referencias de UI en tiempo de ejecución.
+    /// Permite construir el Canvas completamente por código sin el Inspector.
+    /// </summary>
+    public void SetupReferences(
+        Slider            hBar,    TextMeshProUGUI hText,  Image hFill,
+        TextMeshProUGUI   score,   TextMeshProUGUI coins,  TextMeshProUGUI enemies,
+        GameObject        floatPrefab, Canvas canvas,
+        GameObject        hud,     GameObject menu,   GameObject pause,
+        GameObject        gameOver,GameObject victory,
+        TextMeshProUGUI   goScore, TextMeshProUGUI goCoins,
+        TextMeshProUGUI   vScore,  TextMeshProUGUI vTime,  TextMeshProUGUI vCoins)
+    {
+        healthBar      = hBar;      healthText    = hText;   healthBarFill   = hFill;
+        scoreText      = score;     coinsText     = coins;   enemiesText     = enemies;
+        floatingTextPrefab = floatPrefab; gameCanvas = canvas;
+        hudPanel       = hud;       mainMenuPanel = menu;    pausePanel      = pause;
+        gameOverPanel  = gameOver;  victoryPanel  = victory;
+        gameOverScoreText = goScore; gameOverCoinsText = goCoins;
+        victoryScoreText  = vScore;  victoryTimeText   = vTime;  victoryCoinsText = vCoins;
+    }
+
     // ─────────────────────────────────────────────────────────────────────────
     private void Awake()
     {

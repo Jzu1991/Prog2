@@ -26,6 +26,13 @@ public class HeavyEnemy : EnemyBase
     private bool isRaging = false;
     private bool isDoingSpecialAttack = false;
 
+    // Configuración desde LevelBuilder
+    public void Setup(LayerMask pLayer, LayerMask gLayer, GameObject bullet)
+    {
+        base.Setup(pLayer, gLayer);
+        bulletPrefab = bullet;
+    }
+
     // Lista para registrar el historial de posiciones (demostración de List)
     private List<Vector2> positionHistory = new List<Vector2>();
     private float historyTimer = 0f;

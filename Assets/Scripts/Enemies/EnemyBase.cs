@@ -58,6 +58,20 @@ public abstract class EnemyBase : MonoBehaviour
     protected float attackCooldown = 1.5f;
     protected float lastAttackTime = -999f;
 
+    // ── Configuración por código (LevelBuilder) ───────────────────────────────
+    /// <summary>Configura capas de física sin usar el Inspector.</summary>
+    public virtual void Setup(LayerMask pLayer, LayerMask gLayer)
+    {
+        playerLayer = pLayer;
+    }
+
+    /// <summary>Configura drops del enemigo desde el LevelBuilder.</summary>
+    public void SetDrops(GameObject[] drops, float chance)
+    {
+        possibleDrops = drops;
+        dropChance = chance;
+    }
+
     // ── Hash del Animator ─────────────────────────────────────────────────────
     protected static readonly int AnimSpeed      = Animator.StringToHash("Speed");
     protected static readonly int AnimIsAttacking = Animator.StringToHash("IsAttacking");

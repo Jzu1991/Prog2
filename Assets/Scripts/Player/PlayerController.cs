@@ -68,6 +68,19 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float knockbackDuration = 0.2f;
     private bool isKnockedBack = false;
 
+    // ── Configuración por código (LevelBuilder) ───────────────────────────────
+    /// <summary>
+    /// Llamado por LevelBuilder para configurar referencias sin Inspector.
+    /// </summary>
+    public void Setup(Transform fp, Transform gc, LayerMask groundMask,
+                      GameObject bullet = null)
+    {
+        firePoint   = fp;
+        groundCheck = gc;
+        groundLayer = groundMask;
+        if (bullet != null) bulletPrefab = bullet;
+    }
+
     // ── Hash de parámetros del Animator (eficiencia) ──────────────────────────
     private static readonly int AnimSpeed      = Animator.StringToHash("Speed");
     private static readonly int AnimIsGrounded = Animator.StringToHash("IsGrounded");
@@ -195,6 +208,7 @@ public class PlayerController : MonoBehaviour
 
         Vector3 spawnPos = firePoint ? firePoint.position : transform.position + Vector3.right * facingDirection * 0.5f;
         GameObject bulletObj = Instantiate(bulletPrefab, spawnPos, Quaternion.identity);
+        bulletObj.SetActive(true); // activar si el prefab estaba desactivado
 
         Bullet bullet = bulletObj.GetComponent<Bullet>();
         if (bullet != null)

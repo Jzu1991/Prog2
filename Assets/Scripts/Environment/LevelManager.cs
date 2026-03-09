@@ -34,6 +34,10 @@ public class LevelManager : MonoBehaviour
         ? checkpoints[lastCheckpointIndex].position
         : Vector3.zero;
 
+    // Configuración por código (LevelBuilder)
+    public void SetCheckpoints(Transform[] cps) { checkpoints = cps; }
+    public void SetVictoryZone(Transform vz) { victoryZone = vz; }
+
     private void Start()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");

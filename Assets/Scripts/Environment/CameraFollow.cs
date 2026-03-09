@@ -80,6 +80,9 @@ public class CameraFollow : MonoBehaviour
                                            smoothSpeed * Time.deltaTime);
     }
 
+    // Asignar target por código (llamado por LevelBuilder)
+    public void SetTarget(Transform t) { target = t; lastTargetX = t.position.x; }
+
     // Actualizar límites dinámicamente (llamado por LevelManager)
     public void SetBounds(float minX, float maxX, float minY, float maxY)
     {

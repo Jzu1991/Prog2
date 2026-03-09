@@ -14,6 +14,13 @@ public class BasicEnemy : EnemyBase
     [SerializeField] private Transform firePoint;
     [SerializeField] private float bulletSpeed = 8f;
 
+    // Configuración desde LevelBuilder (sin Inspector)
+    public void Setup(LayerMask pLayer, LayerMask gLayer, GameObject bullet)
+    {
+        base.Setup(pLayer, gLayer);
+        bulletPrefab = bullet;
+    }
+
     protected override void Awake()
     {
         base.Awake();
